@@ -1,6 +1,8 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { Sidebar, TopNav } from './components/Layout';
 import Dashboard from './pages/Dashboard';
+import AuditHistory from './pages/AuditHistory';
+import AuditReport from './pages/AuditReport';
 import ForecastRisk from './pages/ForecastRisk';
 import RepHygiene from './pages/RepHygiene';
 import Settings from './pages/Settings';
@@ -31,7 +33,12 @@ function AuditOverlay({ isOpen, onClose, context }: { isOpen: boolean; onClose: 
         setStep(prev => {
           if (prev >= steps.length - 1) {
             clearInterval(interval);
-            setTimeout(onClose, 1000);
+            setTimeout(() => {
+              onClose();
+              if (context?.oppId) {
+                window.location.href = `/audits/${context.oppId}`;
+              }
+            }, 1000);
             return prev;
           }
           return prev + 1;
@@ -121,6 +128,8 @@ export default function App() {
             <div className="max-w-7xl mx-auto">
               <Routes>
                 <Route path="/" element={<Dashboard />} />
+                <Route path="/audits" element={<AuditHistory />} />
+                <Route path="/audits/:id" element={<AuditReport />} />
                 <Route path="/risk" element={<ForecastRisk />} />
                 <Route path="/hygiene" element={<RepHygiene />} />
                 <Route path="/settings" element={<Settings />} />

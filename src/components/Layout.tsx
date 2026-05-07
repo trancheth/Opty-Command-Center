@@ -22,7 +22,8 @@ import {
   Stethoscope,
   Filter,
   PanelLeftClose,
-  PanelLeftOpen
+  PanelLeftOpen,
+  FileSearch
 } from 'lucide-react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { cn } from '../lib/utils';
@@ -33,6 +34,7 @@ export function Sidebar() {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const navItems = [
     { icon: LayoutDashboard, label: 'Opty Command Center', path: '/' },
+    { icon: FileSearch, label: 'Audit History', path: '/audits' },
     { icon: AlertTriangle, label: 'Forecast Risk', path: '/risk' },
     { icon: Stethoscope, label: 'Rep Hygiene', path: '/hygiene' },
     { icon: Settings, label: 'Settings', path: '/settings' },
